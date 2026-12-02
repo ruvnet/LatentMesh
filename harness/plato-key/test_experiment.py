@@ -3,6 +3,7 @@ import unittest
 import numpy as np
 
 from experiment import (
+    score_steering,
     fit,
     pack,
     paired,
@@ -51,6 +52,24 @@ class FactualKeyTests(unittest.TestCase):
         self.assertGreater(p["ci95"][1], 0)
         self.assertEqual(power_target(p), 393)
         self.assertIsNone(power_target(paired([], [])))
+
+    def test_steering_gate_uses_distinct_donor_target_and_foil(self):
+        class KeyReader:
+            def run(self, rows, injection):
+                return np.rint(injection[1][:, 0]).astype(int), {}
+
+        rows = [dict(case=i, receiver=dict(gold=i + 1)) for i in range(12)]
+        ids = np.arange(12).reshape(4, 3)
+        top = np.arange(1, 13)
+        keys = top.astype(np.float32).reshape(-1, 1)
+        report, swaps = score_steering(KeyReader(), rows, ids, keys, keys, top, 0, 4, 2)
+        self.assertEqual(report["hits"]["mapped"], 4)
+        self.assertEqual(report["hits"]["shuffled"], 0)
+        self.assertEqual(report["hits"]["untouched"], 0)
+        self.assertTrue(report["passed"])
+        self.assertEqual([s["source"] for s in swaps], [0, 3, 6, 9])
+        too_small, _ = score_steering(KeyReader(), rows, ids, keys, keys, top, 0, 5, 2)
+        self.assertFalse(too_small["passed"])
 
     def test_quantized_wire_roundtrip(self):
         x = np.linspace(-2, 2, 256, dtype=np.float32)

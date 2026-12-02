@@ -228,6 +228,54 @@ def wire(binary, lengths):
     }
 
 
+def score_steering(
+    runner, rows, ids, keys, receiver_keys, native_top, rl, required, batch
+):
+    s, t, f = ids.T
+    targets = [rows[i] for i in t]
+    gold = np.array([rows[i]["receiver"]["gold"] for i in s])
+    noise = (
+        np.random.default_rng(PROTOCOL["seed"])
+        .normal(size=keys[s].shape)
+        .astype(np.float32)
+    )
+    noise *= np.linalg.norm(keys[s], axis=1, keepdims=True) / np.linalg.norm(
+        noise, axis=1, keepdims=True
+    )
+    outs = dict(untouched=native_top[t])
+    for name, values in dict(
+        mapped=keys[s],
+        shuffled=keys[f],
+        self_swap=receiver_keys[s],
+        random=noise,
+    ).items():
+        outs[name], _ = predict(runner, targets, rl, values, batch)
+    primary = paired(outs["mapped"] == gold, outs["shuffled"] == gold)
+    self_check = paired(outs["self_swap"] == gold, outs["shuffled"] == gold)
+    enough = required is not None and len(ids) >= required
+    passed = bool(enough and primary["ci95"][0] > 0 and self_check["difference"] > 0)
+    swaps = [
+        dict(
+            source=rows[i]["case"],
+            target=rows[j]["case"],
+            foil=rows[k]["case"],
+            donor_answer_id=int(gold[idx]),
+            **{n: int(v[idx]) for n, v in outs.items()},
+        )
+        for idx, (i, j, k) in enumerate(ids)
+    ]
+    summary = dict(
+        triplets=len(ids),
+        required=required,
+        hits={n: int((v == gold).sum()) for n, v in outs.items()},
+        mapped_vs_shuffled=primary,
+        self_vs_shuffled=self_check,
+        passed=passed,
+        adequately_sized=bool(enough),
+    )
+    return summary, swaps
+
+
 def evaluate(args, runner):
     lock = json.loads((args.work / "selection.json").read_text())
     if lock["protocol_sha256"] != digest(HERE / "protocol.json") or lock[
@@ -238,33 +286,19 @@ def evaluate(args, runner):
     dl, rl = lock["chosen"]
     rows, data, donor_ok, rec_ok = inputs(args.work, "test")
     ids = triplets(rows, donor_ok & rec_ok)
-    s, t, f = ids.T
-    targets = [rows[i] for i in t]
-    gold = np.array([rows[i]["receiver"]["gold"] for i in s])
     keys = transform(keyset(data, "donor", dl), mapping)
-    noise = (
-        np.random.default_rng(PROTOCOL["seed"])
-        .normal(size=keys[s].shape)
-        .astype(np.float32)
+    steering, swaps = score_steering(
+        runner,
+        rows,
+        ids,
+        keys,
+        keyset(data, "receiver", rl),
+        data["receiver"]["top"],
+        rl,
+        lock["required_test_triplets"],
+        args.batch,
     )
-    noise *= np.linalg.norm(keys[s], axis=1, keepdims=True) / np.linalg.norm(
-        noise, axis=1, keepdims=True
-    )
-    outs = dict(untouched=data["receiver"]["top"][t])
-    for name, values in dict(
-        mapped=keys[s],
-        shuffled=keys[f],
-        self_swap=keyset(data, "receiver", rl)[s],
-        random=noise,
-    ).items():
-        outs[name], _ = predict(runner, targets, rl, values, args.batch)
-    primary = paired(outs["mapped"] == gold, outs["shuffled"] == gold)
-    self_check = paired(outs["self_swap"] == gold, outs["shuffled"] == gold)
-    enough = (
-        lock["required_test_triplets"] is not None
-        and len(ids) >= lock["required_test_triplets"]
-    )
-    passed = bool(enough and primary["ci95"][0] > 0 and self_check["difference"] > 0)
+    passed = steering["passed"]
     raw, elapsed = predict(runner, rows, rl, keys, args.batch)
     rec_gold = np.array([r["receiver"]["gold"] for r in rows])
     outcome = raw == rec_gold
@@ -286,30 +320,12 @@ def evaluate(args, runner):
             rows, text, data["receiver"]["top"], rec_gold, raw, donor_ok
         )
     ]
-    swaps = [
-        dict(
-            source=rows[i]["case"],
-            target=rows[j]["case"],
-            foil=rows[k]["case"],
-            donor_answer_id=int(gold[idx]),
-            **{n: int(v[idx]) for n, v in outs.items()},
-        )
-        for idx, (i, j, k) in enumerate(ids)
-    ]
     receipt = dict(
         test_subjects=len(rows),
         test_joint_known=int((donor_ok & rec_ok).sum()),
         test_rows_sha256=digest(args.work / "test.json"),
         validation_lock_sha256=digest(args.work / "selection.json"),
-        steering=dict(
-            triplets=len(ids),
-            required=lock["required_test_triplets"],
-            hits={n: int((v == gold).sum()) for n, v in outs.items()},
-            mapped_vs_shuffled=primary,
-            self_vs_shuffled=self_check,
-            passed=passed,
-            adequately_sized=bool(enough),
-        ),
+        steering=steering,
         recall=dict(
             baseline=int(rec_ok.sum()),
             donor_text=int(direct.sum()),

@@ -111,6 +111,8 @@ def prepare(args):
             )
         (args.work / f"{split}.json").write_text(json.dumps(selected))
         offset += size
+    if args.include_reserve:
+        (args.work / "reserve.json").write_text(json.dumps(rows[offset:]))
     print("Available eligible subjects:", len(rows), flush=True)
 
 
@@ -209,6 +211,7 @@ if __name__ == "__main__":
     p.add_argument("stage", choices=("prepare", "capture"))
     p.add_argument("--work", type=Path, required=True)
     p.add_argument("--data", type=Path)
+    p.add_argument("--include-reserve", action="store_true")
     for name in ("donor", "receiver"):
         p.add_argument("--" + name, type=Path)
     p.add_argument("--role", choices=("donor", "receiver"))

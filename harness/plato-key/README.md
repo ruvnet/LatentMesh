@@ -33,3 +33,11 @@ For steering, each donor, recipient prompt and shuffled donor belongs to the sam
 The validation lock identifies the layer pair, map digest and required test sample size. The receipt records paired effect sizes with item bootstrap intervals, controls, timing and Air frame counts. The p95 single query timing covers warmed receiver compute, including the intervention. It excludes donor compute, queueing and radio airtime. Air bytes come from the repository C frame encoder and decoder with a 227 byte MTU. The codec test uses unsigned diagnostic frames with no radio hardware, device API envelope or preinstalled map distribution cost.
 
 Four bit evaluation runs only after the uncompressed gate passes and training rank supports 256 components. The wire format tested on that branch assumes the receiver already has the matching map and both sides know the codec. The separate production conditions include actual link accounting and deployment traffic.
+
+The independent steering cohort uses the next 11,910 subjects and the same frozen map. Its sample rule was committed with the validation lock before any holdout prediction. Use a separate manifest directory for the additional cohort.
+
+```sh
+python capture.py prepare --include-reserve --work work/reserve --data work/input/counterfact.json --donor work/input/donor --receiver work/input/receiver
+python reserve.py screen --work work --reserve work/reserve --donor work/input/donor
+python reserve.py score --work work --reserve work/reserve --receiver work/input/receiver
+```
