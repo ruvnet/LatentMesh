@@ -64,3 +64,26 @@ python followup/verify_asset_codec.py "$OUT/frame"
 We applied the unchanged verifier to all 301 T-REx development subjects. This partition was unseen by the verifier, although its aggregate native model scores were known from the partial replacement experiment. There were 62 disagreements, 61 with matched pages and 219 indexed passages. The verifier abstained on all 62. It tied donor text at 19 of 301, and failed the positive paired gain criterion.
 
 To reproduce, decompress the three validation receipts in this directory's receipts folder. Use the same evidence commands as above with the development manifest, validation identities, validation scored rows in gzip format, and the additional fetch argument `--expected-disagreements 62`. Compare the parsed verifier JSON with the validation verifier receipt.
+
+## Fleet snapshot with one erased frame
+
+A gateway that has already collected all 200 catalog reports can send their 1,200 observation bits in catalog order. The independent endpoint benchmark still applies from each pump to the gateway. These measurements cover only the gateway to receiver path. The gateway waits for a complete snapshot, both ends share the catalog and a caller supplies the expected 16 bit epoch. Epoch reuse requires a bounded acceptance window. The frames use the unsigned diagnostic profile and cover neither physical airtime nor catalog provisioning.
+
+| Gateway strategy | Air bytes | Guaranteed complete snapshot |
+| --- | ---: | --- |
+| One packed frame | 166 | All frames arrive |
+| Duplicate packed frame | 332 | Any one frame erased |
+| Three data shards and one XOR parity shard | 264 | Any one frame erased |
+
+The four 66 byte frames achieve the fixed layout lower bound. Let n be the number of frames and P their total payload length in bytes. Removing the largest payload leaves at most P(1−1/n) bytes. The surviving payload must distinguish all 2^1200 possible states, requiring at least 150 bytes. Total bytes are therefore at least 16n + ceil(150n/(n−1)). Its integer minimum is 264 at n=4. This assumes fixed lengths, framing metadata independent of the observed values, and decoder recovery for every state. Static context compression and XOR parity are established methods. See RFC 8724 and RFC 3453.
+
+The comparison is for deterministic loss of any one frame. With independent 10% loss per frame, duplication succeeds with probability 99% and the four shard layout with 94.77%. The appropriate strategy depends on the measured loss process. These probabilities are illustrative calculations.
+
+From the harness directory, build and verify using the existing frame utility:
+
+```sh
+cc -O2 -std=c11 -Wall -Wextra -Werror -I../../c/include followup/fleet_snapshot.c ../../c/src/frame.c -o "$OUT/fleet"
+python followup/verify_fleet.py "$OUT/fleet" "$OUT/frame"
+```
+
+The encoder accepts 200 unordered two byte v1 records. The decoder accepts whole 66 byte frame slots and the expected epoch, and outputs all 200 records in catalog order only after validation. The benchmark enumerates all 24 possible orders of three surviving frames, checks rejection of all six two frame losses, checks each corrupt shard and compares all 800 historical answers.

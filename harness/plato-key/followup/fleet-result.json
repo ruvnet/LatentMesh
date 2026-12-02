@@ -1,0 +1,10 @@
+{
+  "questions_correct": 800,
+  "assets": 200,
+  "plain_bytes": 166,
+  "repeated_bytes": 332,
+  "protected_bytes": 264,
+  "surviving_orders": 24,
+  "double_losses_rejected": 6,
+  "fixed_layout_lower_bound": 264
+}
