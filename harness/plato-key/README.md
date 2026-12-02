@@ -43,3 +43,5 @@ python capture.py prepare --include-reserve --work work/reserve --data work/inpu
 python reserve.py screen --work work --reserve work/reserve --donor work/input/donor
 python reserve.py score --work work --reserve work/reserve --receiver work/input/receiver
 ```
+
+[Disconnected asset transfer, evidence verification and partial state replacement](followup/README.md) compares the frozen steering key with explicit facts, direct donor text and independently sourced evidence.
