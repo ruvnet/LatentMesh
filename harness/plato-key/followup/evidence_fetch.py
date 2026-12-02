@@ -43,7 +43,7 @@ def main(args):
     rows = json.loads(gzip.decompress(args.outcomes.read_bytes()))
     cases = {r["case"] for r in rows if r["donor"] != r["receiver"]}
     selected = [r for r in json.loads(args.manifest.read_bytes()) if r["case"] in cases]
-    if len(selected) != 439:
+    if len(selected) != len(cases) or len(cases) != args.expected_disagreements:
         raise ValueError("Unexpected disagreement cohort")
     ids = sorted(r["subject_id"] for r in selected)
     if args.identities.exists():
@@ -121,4 +121,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ["manifest", "outcomes", "snapshot", "identities", "output"]:
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--expected-disagreements", type=int, default=439)
     main(p.parse_args())

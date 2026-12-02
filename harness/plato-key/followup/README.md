@@ -46,3 +46,21 @@ gzip -dc followup/receipts/verifier.json.gz | cmp - "$OUT/verifier.json"
 ```
 
 The compressed receipts include the original frames, item predictions, independent identity bindings, passage hashes, strength selection and subject level outcomes. The quick replay checks the saved artifacts. Running the commands after it regenerates predictions.
+
+## Minimum size explicit packet
+
+For the shared synthetic pump catalog, the application payload now occupies two bytes. Two version bits, eight catalog slot bits and three two bit observation fields fit in one unsigned 18 byte diagnostic Air frame. The 200 identifiers include site identity. Each of the three observations has four values, giving 12,800 distinct reports. A fixed length byte payload needs at least two bytes to represent them. Endpoints must provision the same catalog ordering and field definitions. A change to either requires a new version or an explicit schema exchange.
+
+The exhaustive check round trips every assigned word and rejects the other 52,736. Replaying all 200 saved text frames through the C Air encoder and decoder preserved all 800 original answers. Frame traffic fell from 8,711 to 3,600 bytes, a 58.67% reduction. These measurements exclude catalog distribution, authentication and radio overhead. The standalone encoder can feed the same frame utility used above.
+
+```sh
+python followup/asset_codec.py encode N001 North low warm open | "$OUT/frame" pack > "$OUT/pump.air"
+"$OUT/frame" unpack < "$OUT/pump.air" | python followup/asset_codec.py decode
+python followup/verify_asset_codec.py "$OUT/frame"
+```
+
+### Frozen verifier validation
+
+We applied the unchanged verifier to all 301 T-REx development subjects. This partition was unseen by the verifier, although its aggregate native model scores were known from the partial replacement experiment. There were 62 disagreements, 61 with matched pages and 219 indexed passages. The verifier abstained on all 62. It tied donor text at 19 of 301, and failed the positive paired gain criterion.
+
+To reproduce, decompress the three validation receipts in this directory's receipts folder. Use the same evidence commands as above with the development manifest, validation identities, validation scored rows in gzip format, and the additional fetch argument `--expected-disagreements 62`. Compare the parsed verifier JSON with the validation verifier receipt.
