@@ -47,13 +47,16 @@ def check_swaps(swaps, steering, required, seed):
     return passed
 
 
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
 def verify(directory):
     selection_bytes = (directory / "selection.json").read_bytes()
     selection = json.loads(selection_bytes)
     result = json.loads((directory / "result.json").read_text())
     outcomes_bytes = gzip.decompress((directory / "outcomes.json.gz").read_bytes())
     obs = json.loads(outcomes_bytes)
-    sha = lambda data: hashlib.sha256(data).hexdigest()
     require(
         sha(selection_bytes) == result["validation_lock_sha256"],
         "validation lock digest",

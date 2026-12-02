@@ -2,6 +2,8 @@
 
 An offline LatentMesh benchmark for the intervention described in [Plato’s Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key). It tests whether a subject specific hidden state from one frozen base model changes what another recalls. It also measures what happens when the sender simply transmits its answer. No weights are trained and frames have no execution authority.
 
+[Measured results and item level replay](RESULTS.md)
+
 ## Reproduce
 
 Run in this directory on a CPU with Python 3.12, a C compiler, about 5 GB of available memory and sufficient disk space for two checkpoints and PyTorch. The evaluation uses local files after the initial downloads. The published run used Linux x86_64. PyTorch builds on other platforms may differ in their orthogonal completion when a fit is rank deficient.
