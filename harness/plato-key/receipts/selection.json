@@ -1,0 +1,51 @@
+{
+  "candidates": [
+    {
+      "donor_layer": 4,
+      "hits": 2,
+      "receiver_layer": 6
+    },
+    {
+      "donor_layer": 4,
+      "hits": 3,
+      "receiver_layer": 11
+    },
+    {
+      "donor_layer": 8,
+      "hits": 3,
+      "receiver_layer": 6
+    },
+    {
+      "donor_layer": 8,
+      "hits": 3,
+      "receiver_layer": 11
+    }
+  ],
+  "chosen": [
+    4,
+    11
+  ],
+  "donor_width": 896,
+  "identity_control_items": 32,
+  "map_sha256": "244493616e07ba379301ac655b8101bc66342a7d6a3ad756befd6d46b706018e",
+  "protocol_sha256": "52ce181d4bbb92950688d4377a57ae1154980bed43c7ff51e18def40d7ed44c2",
+  "receiver_width": 960,
+  "required_test_triplets": 197,
+  "train_joint_known": 206,
+  "train_rows_sha256": "fef07de53dad06131ab83f1634a7f059d435d583be0e3b4f049534dbf23f7a6e",
+  "train_subjects": 3072,
+  "validation_joint_known": 76,
+  "validation_mapped_vs_shuffled": {
+    "ci95": [
+      0.0,
+      0.5
+    ],
+    "difference": 0.25,
+    "losses": 0,
+    "n": 12,
+    "wins": 3
+  },
+  "validation_rows_sha256": "68715789b0f87bd55ca8005ff821bc75b3fbd3fc8e22ae0bf495585a65ce4e3b",
+  "validation_subjects": 1024,
+  "validation_triplets": 12
+}
