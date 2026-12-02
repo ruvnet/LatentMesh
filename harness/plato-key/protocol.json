@@ -1,0 +1,24 @@
+{
+  "seed": 277,
+  "dataset_url": "https://rome.baulab.info/data/dsets/counterfact.json",
+  "dataset_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+  "models": {
+    "donor": {
+      "id": "Qwen/Qwen2.5-0.5B", "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "files": {"model.safetensors":"88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342","config.json":"141506237b9022c4ab3e01734cfafb9310b57d2d","tokenizer.json":"443909a61d429dff23010e5bddd28ff530edda00","tokenizer_config.json":"ba7e4c5637b9732dadcd66286ce48334e8b31e9e"},
+      "layers": [4,8]
+    },
+    "receiver": {
+      "id": "HuggingFaceTB/SmolLM2-360M", "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+      "files": {"model.safetensors":"7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f","config.json":"2c111af0f7d9845b3b9910d3d18f7cdd94bf16c4","tokenizer.json":"f922b1797f0c88e71addc8393787831f2477a4bd","tokenizer_config.json":"d45192775d58298087a1fedf5967fe5b63b091ab"},
+      "layers": [6,11]
+    }
+  },
+  "candidate_caps": {"train":3072,"validation":1024,"test":2048},
+  "minimum_effect":0.10,
+  "sampling": "One row per NFKC casefolded subject, hash ordered, with single continuation token for both tokenizers. Fixed source corpus, no replacement. Same relation with distinct answers and disjoint subject triplets for swaps. Full same-subject test cohort for net utility.",
+  "intervention": "Replace the output of one zero-based decoder block at the last subject token. Fit centered rectangular orthogonal Procrustes and Frobenius scale on mutually recalled training facts. Use the validation layer pair with most correct mapped donor answers, break ties by smaller indices.",
+  "primary": "On sealed test triplets, require positive lower paired 95% bootstrap bound for mapped versus shuffled donor-key accuracy, successful receiver self swap above shuffled, and planned triplet count. Plan N from validation matched/shuffled discordance for a 10 point effect, two-sided alpha .05 and 80% power; use conservative floor .10 for discordance. Insufficient N is inconclusive.",
+  "controls": "Unchanged recipient, same-model self swap, mapped key from the wrong subject in the same relation, Gaussian of matched L2 norm. For same-subject recall co-report rescue, spoilage, actual donor text copied verbatim, recipient alone, and transmitted bytes.",
+  "compression": "Only evaluate 256 principal components and symmetric 4 bit quantization if the uncompressed primary passes and training rank supports 256 components. Pilot requires a positive paired 95% lower bound for net exact-label accuracy over every eligible explicit baseline at the same payload cap. Observe only."
+}

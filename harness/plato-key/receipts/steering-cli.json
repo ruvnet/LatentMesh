@@ -1,0 +1,26 @@
+{
+  "donor_prompt": "iOS 5, a product created by",
+  "donor_subject": "iOS 5",
+  "frame_hex": "a109011500010001404c00002a6a65849561f9180fef3e3fd7d2fbffef024ff0fd40d2e2e01d2efee100200f221ff0131ee1f020fe30ffefe20221f0ef21eb21f0230f1dffffff12e2f10e111e21f02101001f2f1e0303fed84c0315",
+  "label": "Two local CLI processes and actual C framing, no radio hardware. Previously observed steering comparison.",
+  "receiver": {
+    "air_bytes": 92,
+    "application_bytes": 76,
+    "codec": "q4_rank128",
+    "codec_tag": "2a6a65849561f918",
+    "frames": 1,
+    "packet_sha256": "e812c010ecaa667a215efeb5aba50af370526b2ea371886616f2156ca09f3e78",
+    "token": " Apple",
+    "token_id": 10910
+  },
+  "receiver_prompt": "Windows Communication Foundation was developed by",
+  "receiver_subject": "Windows Communication Foundation",
+  "sender": {
+    "air_bytes": 92,
+    "application_bytes": 76,
+    "codec": "q4_rank128",
+    "codec_tag": "2a6a65849561f918",
+    "frames": 1,
+    "packet_sha256": "e812c010ecaa667a215efeb5aba50af370526b2ea371886616f2156ca09f3e78"
+  }
+}

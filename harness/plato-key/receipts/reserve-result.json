@@ -1,0 +1,46 @@
+{
+  "batch": 48,
+  "donor_known": 1291,
+  "donor_screen_seconds": 304.5501342659991,
+  "joint_known": 907,
+  "lock_sha256": "ec03c5739bdc55648b42bfe02fe73e913169b1dc608f50ace966c7fbad7b865b",
+  "outcomes_sha256": "2636dd73768536202fb6873e2d8a060874001ccbc369d02dcef6b5ec544f1574",
+  "protocol_sha256": "3d96456f44102314c72cf67e83b319f032f9af9ff58bc3eedbb8c8dd934768f8",
+  "receiver_screen_seconds": 35.28116660998785,
+  "rows_sha256": "f03703b32384e1c691a4a9ec5000d07cfbcc6621c13489063a6a3724338a2380",
+  "steering": {
+    "adequately_sized": true,
+    "hits": {
+      "mapped": 37,
+      "random": 3,
+      "self_swap": 74,
+      "shuffled": 3,
+      "untouched": 0
+    },
+    "mapped_vs_shuffled": {
+      "ci95": [
+        0.10043668122270742,
+        0.20087336244541484
+      ],
+      "difference": 0.14847161572052403,
+      "losses": 2,
+      "n": 229,
+      "wins": 36
+    },
+    "passed": true,
+    "required": 197,
+    "self_vs_shuffled": {
+      "ci95": [
+        0.24890829694323144,
+        0.37117903930131
+      ],
+      "difference": 0.31004366812227074,
+      "losses": 1,
+      "n": 229,
+      "wins": 72
+    },
+    "triplets": 229
+  },
+  "subjects": 11910,
+  "threads": 5
+}
