@@ -1,8 +1,10 @@
 """Prepare a subject-disjoint corpus and capture real, uncompressed residual states."""
+
 import argparse
 import hashlib
 import json
 import platform
+from tempfile import NamedTemporaryFile
 import unicodedata
 from pathlib import Path
 from time import perf_counter
@@ -25,6 +27,17 @@ def digest(path, git_blob=False):
     return h.hexdigest()
 
 
+def atomic_npz(path, **arrays):
+    with NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        part = Path(tmp.name)
+        try:
+            np.savez(tmp, **arrays)
+            tmp.flush()
+            part.replace(path)
+        finally:
+            part.unlink(missing_ok=True)
+
+
 def verify_model(role, path):
     for name, expected in PROTOCOL["models"][role]["files"].items():
         if digest(path / name, git_blob=len(expected) == 40) != expected:
@@ -45,7 +58,10 @@ def token_info(tokenizer, row):
     answer = " " + row["answer"]
     encoded = tokenizer(prompt, add_special_tokens=False, return_offsets_mapping=True)
     extended = tokenizer(prompt + answer, add_special_tokens=False).input_ids
-    if len(extended) != len(encoded.input_ids) + 1 or extended[:-1] != encoded.input_ids:
+    if (
+        len(extended) != len(encoded.input_ids) + 1
+        or extended[:-1] != encoded.input_ids
+    ):
         return None
     # Reject a token spanning the subject and material after it.
     positions = [i for i, (a, b) in enumerate(encoded.offset_mapping) if a < end == b]
@@ -62,15 +78,22 @@ def prepare(args):
         path = getattr(args, role)
         verify_model(role, path)
         tokenizers.append(AutoTokenizer.from_pretrained(path, local_files_only=True))
-    raw = sorted(json.loads(args.data.read_text()), key=lambda r: order(str(r["case_id"])))
+    raw = sorted(
+        json.loads(args.data.read_text()), key=lambda r: order(str(r["case_id"]))
+    )
     unique = {}
     for item in raw:
         rw = item["requested_rewrite"]
         subject = key(rw["subject"])
         if subject in unique or rw["prompt"].count("{}") != 1:
             continue
-        row = dict(case=item["case_id"], subject=rw["subject"], template=rw["prompt"],
-                   relation=rw["relation_id"], answer=rw["target_true"]["str"])
+        row = dict(
+            case=item["case_id"],
+            subject=rw["subject"],
+            template=rw["prompt"],
+            relation=rw["relation_id"],
+            answer=rw["target_true"]["str"],
+        )
         # Prevent conflicts between spelling variants and the explicit-text baseline.
         if not row["answer"].strip() or row["answer"].strip() != row["answer"]:
             continue
@@ -81,9 +104,11 @@ def prepare(args):
     rows = sorted(unique.values(), key=lambda r: order(key(r["subject"])))
     offset = 0
     for split, size in PROTOCOL["candidate_caps"].items():
-        selected = rows[offset:offset + size]
+        selected = rows[offset : offset + size]
         if len(selected) != size:
-            raise ValueError(f"Not enough eligible subjects for {split}: {len(selected)}")
+            raise ValueError(
+                f"Not enough eligible subjects for {split}: {len(selected)}"
+            )
         (args.work / f"{split}.json").write_text(json.dumps(selected))
         offset += size
     print("Available eligible subjects:", len(rows), flush=True)
@@ -94,9 +119,11 @@ class Runner:
         torch.set_num_threads(threads)
         self.role = role
         self.model = AutoModelForCausalLM.from_pretrained(
-            path, torch_dtype=torch.float32, attn_implementation="eager",
-            local_files_only=True).eval()
-        self.tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True)
+            path,
+            torch_dtype=torch.float32,
+            attn_implementation="eager",
+            local_files_only=True,
+        ).eval()
         self.layers = self.model.model.layers
 
     @torch.inference_mode()
@@ -106,7 +133,7 @@ class Runner:
         batch = torch.arange(len(rows))
         ids = torch.zeros(len(rows), int(lengths.max()), dtype=torch.long)
         for i, item in enumerate(infos):
-            ids[i, :lengths[i]] = torch.tensor(item["ids"])
+            ids[i, : lengths[i]] = torch.tensor(item["ids"])
         mask = torch.arange(ids.size(1))[None, :] < lengths[:, None]
         pos = torch.tensor([i["pos"] for i in infos])
         states, handles = {}, []
@@ -115,6 +142,7 @@ class Runner:
             def hook(module, args, output):
                 h = output[0] if isinstance(output, tuple) else output
                 states[layer] = h[batch, pos].float().numpy().copy()
+
             return hook
 
         def replace_hook(module, args, output):
@@ -125,10 +153,16 @@ class Runner:
 
         try:
             for layer in capture:
-                handles.append(self.layers[layer].register_forward_hook(capture_hook(layer)))
+                handles.append(
+                    self.layers[layer].register_forward_hook(capture_hook(layer))
+                )
             if injection is not None:
-                handles.append(self.layers[injection[0]].register_forward_hook(replace_hook))
-            hidden = self.model.model(input_ids=ids, attention_mask=mask, use_cache=False).last_hidden_state
+                handles.append(
+                    self.layers[injection[0]].register_forward_hook(replace_hook)
+                )
+            hidden = self.model.model(
+                input_ids=ids, attention_mask=mask, use_cache=False
+            ).last_hidden_state
             top = self.model.lm_head(hidden[batch, lengths - 1]).argmax(dim=-1).numpy()
             return top, states
         finally:
@@ -148,16 +182,25 @@ def capture(args):
         tops, times = [], []
         for i in range(0, len(rows), args.batch):
             start = perf_counter()
-            top, states = runner.run(rows[i:i + args.batch], capture=layers)
+            top, states = runner.run(rows[i : i + args.batch], capture=layers)
             times.append(perf_counter() - start)
             tops.append(top)
             for layer in layers:
                 collected[str(layer)].append(states[layer])
-        np.savez(args.work / f"{split}-{args.role}.npz", **{k: np.concatenate(v) for k, v in collected.items()},
-                 top=np.concatenate(tops), seconds=times, rows_sha256=digest(source),
-                 role=args.role, revision=PROTOCOL["models"][args.role]["revision"],
-                 protocol_sha256=digest(HERE / "protocol.json"), batch=args.batch,
-                 threads=args.threads, torch_version=str(torch.__version__), platform=platform.machine())
+        atomic_npz(
+            args.work / f"{split}-{args.role}.npz",
+            **{k: np.concatenate(v) for k, v in collected.items()},
+            top=np.concatenate(tops),
+            seconds=times,
+            rows_sha256=digest(source),
+            role=args.role,
+            revision=PROTOCOL["models"][args.role]["revision"],
+            protocol_sha256=digest(HERE / "protocol.json"),
+            batch=args.batch,
+            threads=args.threads,
+            torch_version=str(torch.__version__),
+            platform=platform.machine(),
+        )
         print(split, args.role, "seconds", round(sum(times), 2), flush=True)
 
 
@@ -169,7 +212,12 @@ if __name__ == "__main__":
     for name in ("donor", "receiver"):
         p.add_argument("--" + name, type=Path)
     p.add_argument("--role", choices=("donor", "receiver"))
-    p.add_argument("--splits", nargs="+", choices=PROTOCOL["candidate_caps"], default=["train", "validation"])
+    p.add_argument(
+        "--splits",
+        nargs="+",
+        choices=PROTOCOL["candidate_caps"],
+        default=["train", "validation"],
+    )
     p.add_argument("--batch", type=int, default=32)
     p.add_argument("--threads", type=int, default=4)
     args = p.parse_args()

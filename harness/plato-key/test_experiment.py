@@ -2,7 +2,16 @@ import unittest
 
 import numpy as np
 
-from experiment import fit, pack, paired, power_target, reduced_fit, transform, triplets, unpack
+from experiment import (
+    fit,
+    pack,
+    paired,
+    power_target,
+    reduced_fit,
+    transform,
+    triplets,
+    unpack,
+)
 
 
 class FactualKeyTests(unittest.TestCase):
@@ -31,27 +40,29 @@ class FactualKeyTests(unittest.TestCase):
             self.assertTrue(eligible[triple].all())
             self.assertEqual(len({rows[i]["relation"] for i in triple}), 1)
             self.assertEqual(len({rows[i]["answer"] for i in triple}), 3)
-        self.assertEqual(triplets(rows, ~np.ones(40,dtype=bool)).shape, (0,3))
+        self.assertEqual(triplets(rows, ~np.ones(40, dtype=bool)).shape, (0, 3))
 
     def test_paired_inference_and_power(self):
         a = np.array([True, True, False, False])
         b = np.array([True, False, True, False])
-        p = paired(a,b)
-        self.assertEqual((p["wins"],p["losses"],p["difference"]), (1,1,0))
-        self.assertLess(p["ci95"][0],0)
-        self.assertGreater(p["ci95"][1],0)
-        self.assertEqual(power_target(p),393)
-        self.assertIsNone(power_target(paired([],[])))
+        p = paired(a, b)
+        self.assertEqual((p["wins"], p["losses"], p["difference"]), (1, 1, 0))
+        self.assertLess(p["ci95"][0], 0)
+        self.assertGreater(p["ci95"][1], 0)
+        self.assertEqual(power_target(p), 393)
+        self.assertIsNone(power_target(paired([], [])))
 
     def test_quantized_wire_roundtrip(self):
         x = np.linspace(-2, 2, 256, dtype=np.float32)
-        self.assertEqual(len(pack(x)),132)
-        self.assertLess(np.max(np.abs(unpack(pack(x))-x)), 2/14+1e-6)
-        np.testing.assert_array_equal(unpack(pack(np.zeros_like(x))),np.zeros_like(x))
+        self.assertEqual(len(pack(x)), 132)
+        self.assertLess(np.max(np.abs(unpack(pack(x)) - x)), 2 / 14 + 1e-6)
+        np.testing.assert_array_equal(unpack(pack(np.zeros_like(x))), np.zeros_like(x))
 
     def test_rank_gate(self):
         with self.assertRaises(ValueError):
-            reduced_fit(np.ones((260,256),np.float32),np.ones((260,256),np.float32))
+            reduced_fit(
+                np.ones((260, 256), np.float32), np.ones((260, 256), np.float32)
+            )
 
 
 if __name__ == "__main__":

@@ -1,4 +1,5 @@
 """Fetch only the public revisions and files pinned by the experiment protocol."""
+
 import argparse
 import json
 from pathlib import Path
@@ -23,13 +24,17 @@ def main(root):
             tmp.replace(target)
     for role, model in PROTOCOL["models"].items():
         path = root / role
-        snapshot_download(model["id"], revision=model["revision"], local_dir=path,
-                          allow_patterns=list(model["files"]))
+        snapshot_download(
+            model["id"],
+            revision=model["revision"],
+            local_dir=path,
+            allow_patterns=list(model["files"]),
+        )
         verify_model(role, path)
-    print(json.dumps({"inputs":str(root.resolve()), "verified":True}))
+    print(json.dumps({"inputs": str(root.resolve()), "verified": True}))
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("directory",type=Path)
+    p.add_argument("directory", type=Path)
     main(p.parse_args().directory)
