@@ -13,6 +13,8 @@ import numpy as np
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+from prompt_tokens import prompt_key_tokens
+
 HERE = Path(__file__).resolve().parent
 PROTOCOL = json.loads((HERE / "protocol.json").read_text())
 
@@ -56,18 +58,15 @@ def token_info(tokenizer, row):
     prompt = row["template"].format(row["subject"])
     end = len(row["template"].split("{}")[0]) + len(row["subject"])
     answer = " " + row["answer"]
-    encoded = tokenizer(prompt, add_special_tokens=False, return_offsets_mapping=True)
+    info = prompt_key_tokens(tokenizer, prompt, end)
+    if info is None:
+        return None
     extended = tokenizer(prompt + answer, add_special_tokens=False).input_ids
-    if (
-        len(extended) != len(encoded.input_ids) + 1
-        or extended[:-1] != encoded.input_ids
-    ):
+    if len(extended) != len(info["ids"]) + 1 or extended[:-1] != info["ids"]:
         return None
-    # Reject a token spanning the subject and material after it.
-    positions = [i for i, (a, b) in enumerate(encoded.offset_mapping) if a < end == b]
-    if not positions or tokenizer.decode([extended[-1]]) != answer:
+    if tokenizer.decode([extended[-1]]) != answer:
         return None
-    return dict(ids=encoded.input_ids, pos=positions[-1], gold=extended[-1])
+    return dict(**info, gold=extended[-1])
 
 
 def prepare(args):

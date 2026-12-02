@@ -160,7 +160,7 @@ The project's founding idea — agents exchanging raw internal state instead of 
 
 ## Documentation
 
-The [factual recall benchmark](harness/plato-key/RESULTS.md) measures whether a mapped subject state improves answers across Qwen and SmolLM2, including what happens when the donor sends its answer as text.
+The [factual steering experiment](harness/plato-key/OPTIMIZATION.md) sends a Qwen subject key to SmolLM2 in one 92 byte Air frame. Its runnable sender, receiver and separate factual recall benchmark include the measured comparison with direct text.
 
 Native Memorilla memory inference with Rust, Qwen3 input embeddings and asynchronous napi bindings is available in [native/memorilla](native/memorilla/README.md). Its validation scope and model requirements are documented there; exported frames retain ObserveOnly authority.
 

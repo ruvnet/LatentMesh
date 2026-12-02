@@ -1,0 +1,50 @@
+{
+  "result": {
+    "action_mismatches": 0,
+    "actions": {
+      "donor": 215,
+      "receiver": 1833
+    },
+    "c_framing_verified": true,
+    "codec": "latentmesh.confidence-offer.v1",
+    "compact_air_bytes": 38152,
+    "compact_payload_histogram": {
+      "1": 820,
+      "2": 153,
+      "3": 347,
+      "4": 615,
+      "5": 4,
+      "6": 67,
+      "7": 18,
+      "8": 14,
+      "9": 5,
+      "10": 3,
+      "11": 2
+    },
+    "float32_air_bytes": 46244,
+    "float32_payload_histogram": {
+      "4": 279,
+      "5": 194,
+      "6": 448,
+      "7": 794,
+      "8": 14,
+      "9": 234,
+      "10": 43,
+      "11": 21,
+      "12": 11,
+      "13": 7,
+      "14": 3
+    },
+    "n": 2048,
+    "omitted_answers": 565,
+    "policy_id": "40c4e718f8765d3d5f777a0ceb61264b1fe644f017736d3622d02056a2f46db2",
+    "prediction_mismatches": 0,
+    "rows_covered_by_packet_roundtrip": 2048,
+    "saved_air_bytes": 8092,
+    "saved_fraction": 0.17498486290113313,
+    "unique_packets_roundtripped": 82
+  },
+  "routing_lock_sha256": "aa340864c74119b605c540c37cfe42f27be73eab8a8d2b1d7d46b86ac300ee02",
+  "schema": 1,
+  "scored_sha256": "3f086c7ea7145ba46688374d3ebfea0e324ff1d202b810b775b3cc9774caa359"
+}

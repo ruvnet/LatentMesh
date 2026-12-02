@@ -1,0 +1,218 @@
+{
+  "batch": 4,
+  "compact_policy_id": "40c4e718f8765d3d5f777a0ceb61264b1fe644f017736d3622d02056a2f46db2",
+  "development_fixtures": {
+    "donor": {
+      "actions": [
+        "donor",
+        "donor",
+        "donor",
+        "donor"
+      ],
+      "models_used": [
+        "donor"
+      ],
+      "rows": 4,
+      "work": {
+        "donor_native_items": 4
+      }
+    },
+    "q4r32": {
+      "actions": [
+        "key:q4r32",
+        "key:q4r32",
+        "key:q4r32",
+        "key:q4r32"
+      ],
+      "models_used": [
+        "donor",
+        "receiver"
+      ],
+      "rows": 4,
+      "work": {
+        "donor_native_items": 4,
+        "key_packets": 4,
+        "receiver_native_items": 4,
+        "receiver_suffix_items": 4
+      }
+    },
+    "receiver": {
+      "actions": [
+        "receiver",
+        "receiver",
+        "receiver",
+        "receiver"
+      ],
+      "models_used": [
+        "receiver"
+      ],
+      "rows": 4,
+      "work": {
+        "receiver_native_items": 4
+      }
+    }
+  },
+  "development_replay": true,
+  "elapsed_s": 8.196783432998927,
+  "items": [
+    {
+      "action": "receiver",
+      "air_bytes": 20,
+      "explicit_air_bytes": 20,
+      "key_air_bytes": 0,
+      "prediction": "the",
+      "request_air_bytes": 0,
+      "subject": "Karlberg Palace"
+    },
+    {
+      "action": "receiver",
+      "air_bytes": 17,
+      "explicit_air_bytes": 17,
+      "key_air_bytes": 0,
+      "prediction": "the",
+      "request_air_bytes": 0,
+      "subject": "Good Sports"
+    },
+    {
+      "action": "receiver",
+      "air_bytes": 20,
+      "explicit_air_bytes": 20,
+      "key_air_bytes": 0,
+      "prediction": "the",
+      "request_air_bytes": 0,
+      "subject": "Vergo Retail"
+    },
+    {
+      "action": "receiver",
+      "air_bytes": 17,
+      "explicit_air_bytes": 17,
+      "key_air_bytes": 0,
+      "prediction": "",
+      "request_air_bytes": 0,
+      "subject": "588 rue paradis"
+    },
+    {
+      "action": "receiver",
+      "air_bytes": 20,
+      "explicit_air_bytes": 20,
+      "key_air_bytes": 0,
+      "prediction": "the",
+      "request_air_bytes": 0,
+      "subject": "Tampa International Airport"
+    },
+    {
+      "action": "receiver",
+      "air_bytes": 20,
+      "explicit_air_bytes": 20,
+      "key_air_bytes": 0,
+      "prediction": "the",
+      "request_air_bytes": 0,
+      "subject": "Advanced Systems Format"
+    },
+    {
+      "action": "receiver",
+      "air_bytes": 25,
+      "explicit_air_bytes": 25,
+      "key_air_bytes": 0,
+      "prediction": "Romanian",
+      "request_air_bytes": 0,
+      "subject": "Grigore Moisil"
+    },
+    {
+      "action": "receiver",
+      "air_bytes": 20,
+      "explicit_air_bytes": 20,
+      "key_air_bytes": 0,
+      "prediction": "the",
+      "request_air_bytes": 0,
+      "subject": "Manurhin"
+    },
+    {
+      "action": "donor",
+      "air_bytes": 20,
+      "explicit_air_bytes": 20,
+      "key_air_bytes": 0,
+      "prediction": "the",
+      "request_air_bytes": 0,
+      "subject": "BBC Records"
+    },
+    {
+      "action": "receiver",
+      "air_bytes": 20,
+      "explicit_air_bytes": 20,
+      "key_air_bytes": 0,
+      "prediction": "the",
+      "request_air_bytes": 0,
+      "subject": "Tawfiq al-Suwaidi"
+    },
+    {
+      "action": "receiver",
+      "air_bytes": 20,
+      "explicit_air_bytes": 20,
+      "key_air_bytes": 0,
+      "prediction": "the",
+      "request_air_bytes": 0,
+      "subject": "Somali Region"
+    },
+    {
+      "action": "receiver",
+      "air_bytes": 17,
+      "explicit_air_bytes": 17,
+      "key_air_bytes": 0,
+      "prediction": "the",
+      "request_air_bytes": 0,
+      "subject": "Nicholas Witchell"
+    },
+    {
+      "action": "receiver",
+      "air_bytes": 20,
+      "explicit_air_bytes": 20,
+      "key_air_bytes": 0,
+      "prediction": "the",
+      "request_air_bytes": 0,
+      "subject": "Tiger Please"
+    },
+    {
+      "action": "receiver",
+      "air_bytes": 20,
+      "explicit_air_bytes": 20,
+      "key_air_bytes": 0,
+      "prediction": "the",
+      "request_air_bytes": 0,
+      "subject": "August von Pelzeln"
+    },
+    {
+      "action": "receiver",
+      "air_bytes": 20,
+      "explicit_air_bytes": 20,
+      "key_air_bytes": 0,
+      "prediction": "the",
+      "request_air_bytes": 0,
+      "subject": "Fakhr al-Din al-Razi"
+    },
+    {
+      "action": "receiver",
+      "air_bytes": 17,
+      "explicit_air_bytes": 17,
+      "key_air_bytes": 0,
+      "prediction": "Ar",
+      "request_air_bytes": 0,
+      "subject": "Dominion Range"
+    }
+  ],
+  "lock_sha256": "aa340864c74119b605c540c37cfe42f27be73eab8a8d2b1d7d46b86ac300ee02",
+  "models_used": [
+    "donor",
+    "receiver"
+  ],
+  "reference_air_bytes": 369,
+  "resident_models_at_finish": [
+    "receiver"
+  ],
+  "selected_air_bytes": 313,
+  "threads": 2,
+  "work": {
+    "donor_native_items": 16,
+    "receiver_native_items": 16
+  }
+}
