@@ -1,0 +1,150 @@
+{
+  "outcomes_sha256": "07414f25bc5751b83663fc28f3ef1a4737d0dd8da1eb9c7fd0993287cd14f7e5",
+  "performance": {
+    "batch": 32,
+    "cpu_only": true,
+    "precision": "float32",
+    "receiver_injected_batch_p95_ms": 1597.9241827604708,
+    "receiver_injected_single_p95_ms": 176.0426247601572,
+    "receiver_injected_wall_s": 79.54417026198644,
+    "single_query_samples": 32,
+    "threads": 5
+  },
+  "quantized": "skipped: uncompressed gate did not pass",
+  "recall": {
+    "baseline": 207,
+    "donor_known_receiver_misses": 66,
+    "donor_text": 205,
+    "mapped": 166,
+    "mapped_vs_baseline": {
+      "ci95": [
+        -0.02880859375,
+        -0.01123046875
+      ],
+      "difference": -0.02001953125,
+      "losses": 63,
+      "n": 2048,
+      "wins": 22
+    },
+    "mapped_vs_direct_text": {
+      "ci95": [
+        -0.0302734375,
+        -0.0078125
+      ],
+      "difference": -0.01904296875,
+      "losses": 91,
+      "n": 2048,
+      "wins": 52
+    },
+    "recipients_initially_wrong": 1841,
+    "rescued": 22,
+    "rescued_donor_known": 8,
+    "spoiled": 63
+  },
+  "runtime_pilot": false,
+  "steering": {
+    "adequately_sized": false,
+    "hits": {
+      "mapped": 5,
+      "random": 0,
+      "self_swap": 10,
+      "shuffled": 0,
+      "untouched": 0
+    },
+    "mapped_vs_shuffled": {
+      "ci95": [
+        0.045454545454545456,
+        0.4090909090909091
+      ],
+      "difference": 0.22727272727272727,
+      "losses": 0,
+      "n": 22,
+      "wins": 5
+    },
+    "passed": false,
+    "required": 197,
+    "self_vs_shuffled": {
+      "ci95": [
+        0.22727272727272727,
+        0.6818181818181818
+      ],
+      "difference": 0.45454545454545453,
+      "losses": 0,
+      "n": 22,
+      "wins": 10
+    },
+    "triplets": 22
+  },
+  "test_joint_known": 139,
+  "test_rows_sha256": "cafc66bb1686a8a1eb4fd3e3afde37ca55df620c034e270677cb78f84a897532",
+  "test_subjects": 2048,
+  "transport": {
+    "donor_fp32_bytes": 3584,
+    "layer": "unsigned diagnostic Air frame; excludes device protobuf and radio PHY",
+    "measured_by_payload_size": {
+      "0": {
+        "air_bytes": 16,
+        "frames": 1
+      },
+      "1": {
+        "air_bytes": 17,
+        "frames": 1
+      },
+      "10": {
+        "air_bytes": 26,
+        "frames": 1
+      },
+      "11": {
+        "air_bytes": 27,
+        "frames": 1
+      },
+      "12": {
+        "air_bytes": 28,
+        "frames": 1
+      },
+      "13": {
+        "air_bytes": 29,
+        "frames": 1
+      },
+      "2": {
+        "air_bytes": 18,
+        "frames": 1
+      },
+      "3": {
+        "air_bytes": 19,
+        "frames": 1
+      },
+      "3584": {
+        "air_bytes": 3856,
+        "frames": 17
+      },
+      "4": {
+        "air_bytes": 20,
+        "frames": 1
+      },
+      "5": {
+        "air_bytes": 21,
+        "frames": 1
+      },
+      "6": {
+        "air_bytes": 22,
+        "frames": 1
+      },
+      "7": {
+        "air_bytes": 23,
+        "frames": 1
+      },
+      "8": {
+        "air_bytes": 24,
+        "frames": 1
+      },
+      "9": {
+        "air_bytes": 25,
+        "frames": 1
+      }
+    },
+    "text_app_bytes_max": 13,
+    "text_app_bytes_p50": 3.0
+  },
+  "validation_lock_sha256": "ec03c5739bdc55648b42bfe02fe73e913169b1dc608f50ace966c7fbad7b865b"
+}
