@@ -1,0 +1,19 @@
+# Selective recall and compact steering
+
+Freeze the original Qwen2.5 0.5B to SmolLM2 360M map, donor layer 4, receiver layer 11 and the 206 mutually recalled fitting examples. This followup evaluates a selective routing decision and two compact codecs. It leaves the existing runtime policy under human control.
+
+## Primary routing question
+
+Use the preceding 2,048 same subject test cases as development only. Use the first 1,024 in their deterministic subject hash order for fitting and the last 1,024 for validation. Fresh test subjects come from a pinned Google PAIR T-REx sample. Exclude all 18,054 prior CounterFact subject names and matched aliases or IDs when available. Keep one subject per item and the original rule that each answer is exactly one continuation token for both models. Use at most 2,048 fresh subjects and report the realized sample. Freeze the policy and data digest before computing any fresh predictions. Evaluate all selected subjects once. All claims refer to exact dataset labels.
+
+Fit confidence maps using the native top two logit gap from each model. Use eight quantile bins with smoothing and monotone calibration. Choose the explicit route from receiver, direct donor text or a confidence comparison by validation hits then lower wire cost. A key candidate may replace an explicit decision in a low confidence region with thresholds at the 10th, 25th, 50th, 75th or 100th fitting percentiles and support of at least 8 items or 2 percent of fit, whichever is larger. Fit one candidate per explicit route and require positive incremental validation hits before enabling it. Exclude all gold labels and key outputs from runtime decisions. Fit/validate/test record the actual winning policy even if it never requests a key.
+
+Use matched keys encoded with rank 32 or 128 donor PCs and symmetric four bit quantization. Fit the donor PCA tables only on the 206 calibration subjects. The wire packet includes the codec fingerprint and quantizer scale. Report application bytes and Air frame sizes for an unsigned diagnostic path. In a distributed confidence route, charge the donor text and a float confidence offer on every subject. Charge one request and one key reply each time the latent route is selected. Receiver alone uses no network and direct donor text only uses its own frame. The model selection and byte accounting are offline replay.
+
+On fresh subjects, permit a latent pilot only if it improves on the strongest frozen explicit policy, receiver alone and donor text, with strictly positive lower paired 95% bounds for all three, and meets the measured wire budget of at most three frames per question. Report each arm's accuracy, counts, action mix, average bytes and latency scope. A useful explicit route can succeed independently. Bootstrap with seed 277 and 20,000 paired resamples.
+
+## Secondary transport question
+
+Reuse the exact 229 previously reported independent steering triplets and immutable map, with the original raw outcomes as the paired reference. This is a compression regression, not a new replication cohort. Evaluate both codecs on matched and shuffled keys. Use 97.5% two sided paired bootstrap intervals for the two candidate codec comparisons. Qualify a compact codec only if its matched output rate is above shuffled (positive lower bound), within five absolute percentage points of the full precision matched rate (lower bound above minus 0.05), and it fits a single 227 byte Air frame. Prefer the smallest qualifying codec. Publish failures as well as passes.
+
+Timing uses the same CPU and local frozen model files, alternating baseline and optimized paths on development rows. Record what each path computes, thread counts, warmup, exact output checks, and p50 and p95. Keep prefix only timings separate from policies that require a donor text offer.
