@@ -1,0 +1,27 @@
+{
+  "basis_sha256": "36273d9ff489593bd6471819c2bf8d004085c98b6dab3908385f36f7a2bc1eb1",
+  "packets": {
+    "q4_rank128": {
+      "air_bytes": 92,
+      "app_bytes": 76,
+      "frame_hex": "a109011500010001404c00002a6a65849561f918822c593f2b470fd21f2b2200ff03ffe20f0fe01fe1e00fff00111f10221f0f11e1100100e00011f2021001002ff0102fe20ef1011fffe0ff010e10f00ffee00e1f122fff50287ca8",
+      "frames": 1,
+      "packet_bytes_identical": true,
+      "packet_hex": "2a6a65849561f918822c593f2b470fd21f2b2200ff03ffe20f0fe01fe1e00fff00111f10221f0f11e1100100e00011f2021001002ff0102fe20ef1011fffe0ff010e10f00ffee00e1f122fff",
+      "receiver_f32_bit_identical": true,
+      "receiver_f32_sha256": "6f4f62f83689d69f96016680f5673bffd56cd78051f4cf1b002aedb879ab08ce"
+    },
+    "q4_rank32": {
+      "air_bytes": 44,
+      "app_bytes": 28,
+      "frame_hex": "a109011500010001401c000053591a863a8e3374822c593f2b470fd21f2b2200ff03ffe20f0fe01f599bbbaa",
+      "frames": 1,
+      "packet_bytes_identical": true,
+      "packet_hex": "53591a863a8e3374822c593f2b470fd21f2b2200ff03ffe20f0fe01f",
+      "receiver_f32_bit_identical": true,
+      "receiver_f32_sha256": "85850dc5d026b346c8644310b48b02d38f60ffd4a35caae39111982a48c50410"
+    }
+  },
+  "protocol": "unsigned diagnostic Air v1",
+  "validation_case": 21177
+}
